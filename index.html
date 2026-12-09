@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MAS Al Mahfuzhiyah - Kalidadi, Kalirejo, Lampung Tengah</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Amiri (untuk sentuhan kaligrafi Arab) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            850: '#064e3b',
+                            950: '#022c22',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar untuk pengalaman mobile-app yang mulus */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(16, 185, 129, 0.25);
+            border-radius: 9999px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Animasi transisi antar halaman/tab */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .tab-animate {
+            animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Pola geometris Islami halus */
+        .islamic-pattern {
+            background-color: #064e3b;
+            background-image: radial-gradient(rgba(251, 191, 36, 0.14) 1.5px, transparent 1.5px), radial-gradient(rgba(16, 185, 129, 0.15) 1.5px, #064e3b 1.5px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+    </style>
+</head>
+<body class="bg-slate-200/80 text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-950 flex justify-center min-h-screen">
+
+    <!-- Mobile App Shell Container (Responsif: Penuh di HP, menyerupai bingkai aplikasi di Desktop/Tablet) -->
+    <div class="w-full max-w-[480px] bg-slate-50 min-h-screen shadow-2xl relative flex flex-col border-x border-slate-200/80 overflow-x-hidden">
+
+        <!-- STICKY TOP HEADER -->
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 px-4 py-3 flex items-center justify-between shadow-xs">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('beranda')">
+                <!-- Logo Madrasah SVG -->
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-700 to-emerald-950 flex items-center justify-center text-amber-400 shadow-md shadow-emerald-900/20 shrink-0 border border-amber-400/30">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L14.8 8.5L22 9.2L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.2L9.2 8.5L12 2Z" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="12" cy="12" r="3" fill="currentColor" fill-opacity="0.25"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="font-extrabold text-sm tracking-tight text-emerald-950 leading-none">MAS AL MAHFUZHIYAH</h1>
+                        <span class="px-1.5 py-0.5 text-[9px] font-bold bg-amber-100 text-amber-800 rounded-md">TERAKREDITASI</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 font-medium mt-0.5 flex items-center gap-1">
+                        <i data-lucide="map-pin" class="w-3 h-3 text-emerald-600"></i>
+                        Kalidadi, Kalirejo, Lampung Tengah
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tombol Pintas PPDB / Info -->
+            <button onclick="switchTab('ppdb')" class="px-3 py-1.5 rounded-full bg-emerald-800 hover:bg-emerald-900 active:scale-95 transition text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm shadow-emerald-900/20">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                PPDB
+            </button>
+        </header>
+
+        <!-- MAIN CONTENT AREA (Scrollable dengan padding bawah agar tidak tertutup Bottom Nav) -->
+        <main id="app-content" class="flex-1 pb-24">
+
+            <!-- ========================================== -->
+            <!-- TAB 1: BERANDA                             -->
+            <!-- ========================================== -->
+            <section id="tab-beranda" class="tab-section tab-animate space-y-5 p-4">
+
+                <!-- Hero Banner Islami Modern -->
+                <div class="relative rounded-3xl islamic-pattern p-5 text-white overflow-hidden shadow-lg shadow-emerald-950/20 border border-emerald-700/50">
+                    <div class="absolute -right-8 -top-8 w-36 h-36 bg-amber-400/15 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="absolute -left-8 -bottom-10 w-32 h-32 bg-emerald-400/20 rounded-full blur-xl pointer-events-none"></div>
+
+                    <div class="relative z-10">
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-xs border border-white/15 text-amber-300 text-[11px] font-semibold mb-3">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            <span>Madrasah Aliyah Swasta Unggulan</span>
+                        </div>
+                        <p class="font-arabic text-amber-300/95 text-lg mb-1">السَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p>
+                        <h2 class="text-xl font-extrabold leading-snug tracking-tight">
+                            Mencetak Generasi Qur'ani, Berakhlakul Karimah & Berdaya Saing Global
+                        </h2>
+                        <p class="text-xs text-emerald-100/90 mt-2 leading-relaxed">
+                            Selamat datang di portal informasi resmi MAS Al Mahfuzhiyah Kalidadi, Kec. Kalirejo, Kab. Lampung Tengah. Memadukan kurikulum nasional dengan nilai-nilai kepesantrenan.
+                        </p>
+
+                        <div class="mt-4 flex flex-wrap gap-2.5">
+                            <button onclick="switchTab('ppdb')" class="flex-1 py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-95 transition text-emerald-950 font-bold text-xs flex items-center justify-center gap-1.5 shadow-md">
+                                <i data-lucide="user-plus" class="w-4 h-4"></i>
+                                Daftar PPDB
+                            </button>
+                            <button onclick="switchTab('profil')" class="py-2.5 px-3.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition text-white font-semibold text-xs flex items-center justify-center gap-1.5 backdrop-blur-xs border border-white/20">
+                                <i data-lucide="building-2" class="w-4 h-4"></i>
+                                Profil
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistik Singkat Madrasah -->
+                <div class="grid grid-cols-4 gap-2">
+                    <div class="bg-white p-2.5 rounded-2xl border border-slate-100 shadow-xs text-center">
+                        <div class="w-7 h-7 mx-auto rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center mb-1">
+                            <i data-lucide="users" class="w-4 h-4"></i>
+                        </div>
+                        <p class="text-sm font-extrabold text-slate-800">340+</p>
+                        <p class="text-[10px] text-slate-500 font-medium">Peserta Didik</p>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-2xl border border-slate-100 shadow-xs text-center">
+                        <div class="w-7 h-7 mx-auto rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center mb-1">
+                            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                        </div>
+                        <p class="text-sm font-extrabold text-slate-800">28</p>
+                        <p class="text-[10px] text-slate-500 font-medium">Guru & Staf</p>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-2xl border border-slate-100 shadow-xs text-center">
+                        <div class="w-7 h-7 mx-auto rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center mb-1">
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                        </div>
+                        <p class="text-sm font-extrabold text-slate-800">3</p>
+                        <p class="text-[10px] text-slate-500 font-medium">Peminatan</p>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-2xl border border-slate-100 shadow-xs text-center">
+                        <div class="w-7 h-7 mx-auto rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center mb-1">
+                            <i data-lucide="award" class="w-4 h-4"></i>
+                        </div>
+                        <p class="text-sm font-extrabold text-slate-800">45+</p>
+                        <p class="text-[10px] text-slate-500 font-medium">Prestasi</p>
+                    </div>
+                </div>
+
+                <!-- Menu Akses Cepat (Quick Actions) -->
+                <div>
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h3 class="text-sm font-bold text-slate-800">Layanan & Informasi Cepat</h3>
+                    </div>
+                    <div class="grid grid-cols-4 gap-2.5">
+                        <button onclick="switchTab('program')" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-white border border-slate-100 shadow-xs hover:border-emerald-300 active:scale-95 transition">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100/80 text-emerald-800 flex items-center justify-center">
+                                <i data-lucide="layers" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Jurusan</span>
+                        </button>
+                        <button onclick="switchTab('galeri')" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-white border border-slate-100 shadow-xs hover:border-emerald-300 active:scale-95 transition">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100/80 text-amber-700 flex items-center justify-center">
+                                <i data-lucide="trophy" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Prestasi</span>
+                        </button>
+                        <button onclick="switchTab('galeri')" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-white border border-slate-100 shadow-xs hover:border-emerald-300 active:scale-95 transition">
+                            <div class="w-10 h-10 rounded-xl bg-teal-100/80 text-teal-800 flex items-center justify-center">
+                                <i data-lucide="image" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Galeri</span>
+                        </button>
+                        <button onclick="switchTab('kontak')" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-white border border-slate-100 shadow-xs hover:border-emerald-300 active:scale-95 transition">
+                            <div class="w-10 h-10 rounded-xl bg-rose-100/80 text-rose-700 flex items-center justify-center">
+                                <i data-lucide="navigation" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight">Lokasi</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Agenda Kegiatan Mendatang -->
+                <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-xs">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-5 rounded-full bg-amber-400"></span>
+                            <h3 class="text-sm font-bold text-slate-800">Agenda Kegiatan Madrasah</h3>
+                        </div>
+                        <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Terjadwal</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3 p-2.5 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-800 text-white flex flex-col items-center justify-center shrink-0">
+                                <span class="text-[10px] font-semibold uppercase text-amber-300">JAN</span>
+                                <span class="text-base font-extrabold leading-none">15</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h4 class="text-xs font-bold text-slate-800 truncate">Pembukaan PPDB Gelombang I</h4>
+                                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-1">Pendaftaran jalur prestasi akademik & tahfidz Al-Qur'an.</p>
+                                <span class="inline-flex items-center gap-1 text-[10px] text-emerald-700 font-semibold mt-1">
+                                    <i data-lucide="clock" class="w-3 h-3"></i> 08.00 WIB - Sekretariat PPDB
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3 p-2.5 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500 text-emerald-950 flex flex-col items-center justify-center shrink-0">
+                                <span class="text-[10px] font-bold uppercase">FEB</span>
+                                <span class="text-base font-extrabold leading-none">10</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h4 class="text-xs font-bold text-slate-800 truncate">Haflah Khotmil Qur'an & Kitab Kuning</h4>
+                                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-1">Uji publik hafalan santri & siswa MAS Al Mahfuzhiyah.</p>
+                                <span class="inline-flex items-center gap-1 text-[10px] text-amber-700 font-semibold mt-1">
+                                    <i data-lucide="map-pin" class="w-3 h-3"></i> Aula Utama Kalidadi
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Berita & Informasi Terkini -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-5 rounded-full bg-emerald-700"></span>
+                            <h3 class="text-sm font-bold text-slate-800">Berita & Informasi Terkini</h3>
+                        </div>
+                        <button onclick="switchTab('galeri')" class="text-xs font-semibold text-emerald-700 hover:underline">Lihat Semua</button>
+                    </div>
+
+                    <div class="space-y-3">
+                        <!-- Berita Card 1 -->
+                        <article onclick="openNewsModal('Siswa MAS Al Mahfuzhiyah Raih Juara 1 KSM Tingkat Kabupaten Lampung Tengah', 'Prestasi membanggakan kembali ditorehkan oleh peserta didik MAS Al Mahfuzhiyah Kalidadi dalam ajang Kompetisi Sains Madrasah (KSM) tingkat Kabupaten Lampung Tengah. Berkat bimbingan intensif para guru pembina serta doa keluarga besar madrasah, delegasi kami berhasil melaju ke tingkat Provinsi Lampung.', 'Prestasi', '2 Hari Lalu')" class="bg-white rounded-2xl p-3 border border-slate-100 shadow-xs flex gap-3 cursor-pointer hover:border-emerald-200 active:scale-[0.99] transition">
+                            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=300&q=80" onerror="this.src='https://placehold.co/300x300/064e3b/fbbf24?text=KSM+Juara'" alt="Berita KSM" class="w-20 h-20 rounded-xl object-cover shrink-0">
+                            <div class="flex-1 min-w-0 flex flex-col justify-between">
+                                <div>
+                                    <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-bold mb-1">Prestasi</span>
+                                    <h4 class="text-xs font-bold text-slate-800 line-clamp-2 leading-snug">Siswa MAS Al Mahfuzhiyah Raih Juara 1 KSM Tingkat Kabupaten Lampung Tengah</h4>
+                                </div>
+                                <div class="flex items-center justify-between text-[10px] text-slate-400 mt-1">
+                                    <span>2 Hari Lalu</span>
+                                    <span class="text-emerald-700 font-semibold">Baca →</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Berita Card 2 -->
+                        <article onclick="openNewsModal('Pelatihan Literasi Digital & Desain Grafis bagi Siswa Kelas XI', 'Dalam rangka menyongsong era transformasi digital madrasah, MAS Al Mahfuzhiyah Kalidadi menyelenggarakan workshop intensif pemanfaatan teknologi informasi, keamanan siber dasar, dan desain komunikasi visual di Laboratorium Komputer madrasah.', 'Akademik', '5 Hari Lalu')" class="bg-white rounded-2xl p-3 border border-slate-100 shadow-xs flex gap-3 cursor-pointer hover:border-emerald-200 active:scale-[0.99] transition">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=300&q=80" onerror="this.src='https://placehold.co/300x300/065f46/ffffff?text=Literasi+Digital'" alt="Berita Digital" class="w-20 h-20 rounded-xl object-cover shrink-0">
+                            <div class="flex-1 min-w-0 flex flex-col justify-between">
+                                <div>
+                                    <span class="inline-block px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[10px] font-bold mb-1">Akademik</span>
+                                    <h4 class="text-xs font-bold text-slate-800 line-clamp-2 leading-snug">Pelatihan Literasi Digital & Desain Grafis bagi Siswa Kelas XI</h4>
+                                </div>
+                                <div class="flex items-center justify-between text-[10px] text-slate-400 mt-1">
+                                    <span>5 Hari Lalu</span>
+                                    <span class="text-emerald-700 font-semibold">Baca →</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- TAB 2: PROFIL MADRASAH                     -->
+            <!-- ========================================== -->
+            <section id="tab-profil" class="tab-section hidden tab-animate space-y-5 p-4">
+
+                <!-- Header Profil -->
+                <div class="bg-gradient-to-r from-emerald-900 to-emerald-800 rounded-3xl p-5 text-white shadow-md">
+                    <span class="text-[11px] font-semibold text-amber-300 uppercase tracking-wider">Tentang Kami</span>
+                    <h2 class="text-lg font-extrabold mt-0.5">Profil MAS Al Mahfuzhiyah</h2>
+                    <p class="text-xs text-emerald-100/90 mt-1">Kampung Kalidadi, Kec. Kalirejo, Kab. Lampung Tengah, Provinsi Lampung</p>
+                </div>
+
+                <!-- Sambutan Kepala Madrasah -->
+                <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-xs">
+                    <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80" onerror="this.src='https://placehold.co/200x200/064e3b/fbbf24?text=Kepala+Madrasah'" alt="Kepala Madrasah" class="w-14 h-14 rounded-2xl object-cover border-2 border-amber-400 shrink-0">
+                        <div>
+                            <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Sambutan Kepala Madrasah</span>
+                            <h3 class="text-sm font-extrabold text-slate-800 mt-1">KH. Ahmad Mahfuzh, S.Pd.I., M.Pd.</h3>
+                            <p class="text-[11px] text-slate-500">Kepala MAS Al Mahfuzhiyah Kalidadi</p>
+                        </div>
+                    </div>
+                    <div class="mt-3 text-xs text-slate-600 leading-relaxed space-y-2">
+                        <p class="italic text-emerald-800 font-medium">"Assalamu'alaikum Warahmatullahi Wabarakatuh."</p>
+                        <p>
+                            Puji syukur ke hadirat Allah SWT atas segala limpahan rahmat-Nya. MAS Al Mahfuzhiyah hadir di tengah masyarakat Kalidadi, Kalirejo, Lampung Tengah sebagai lembaga pendidikan menengah atas berciri khas Islam yang berkomitmen melahirkan insan berilmu amaliah dan beramal ilmiah.
+                        </p>
+                        <p>
+                            Kami mengintegrasikan penguasaan ilmu pengetahuan modern, literasi digital, serta pembinaan karakter Islami melalui pembiasaan tahfidz Al-Qur'an dan kajian khazanah keislaman.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Visi & Misi -->
+                <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-xs space-y-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
+                                <i data-lucide="compass" class="w-4 h-4"></i>
+                            </div>
+                            <h3 class="text-sm font-bold text-slate-800">Visi Madrasah</h3>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-emerald-950 text-white text-xs font-semibold leading-relaxed border-l-4 border-amber-400">
+                            "Terwujudnya Generasi Islami yang Unggul dalam Prestasi Akademik, Kokoh dalam Akidah, Berakhlakul Karimah, dan Terampil Menghadapi Tantangan Zaman."
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            </div>
+                            <h3 class="text-sm font-bold text-slate-800">Misi Madrasah</h3>
+                        </div>
+                        <ul class="space-y-2 text-xs text-slate-600">
+                            <li class="flex items-start gap-2">
+                                <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <span>Menyelenggarakan pembelajaran aktif, inovatif, dan berbasis teknologi informasi.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <span>Menumbuhkan budaya cinta Al-Qur'an melalui program tahfidz dan tadarus rutin.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                <span>Membiasakan akhlakul karimah dan moderasi beragama dalam kehidupan sehari-hari.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">4</span>
+                                <span>Mengembangkan potensi minat, bakat, serta jiwa kewirausahaan peserta didik.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Sejarah Singkat -->
+                <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-xs">
+                    <div class="flex items-center gap-2 mb-2">
+                        <div class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                            <i data-lucide="history" class="w-4 h-4"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-slate-800">Sejarah Singkat</h3>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        MAS Al Mahfuzhiyah didirikan atas prakarsa para tokoh ulama, pendidik, dan masyarakat di Kampung Kalidadi, Kecamatan Kalirejo, Kabupaten Lampung Tengah. Berawal dari kepedulian untuk menyediakan pendidikan lanjutan tingkat atas yang memadukan ilmu umum dan ilmu agama yang terjangkau serta berkualitas bagi putra-putri daerah Kalirejo dan sekitarnya, madrasah ini terus berkembang pesat dengan berbagai capaian akademik maupun non-akademik hingga saat ini.
+                    </p>
+                </div>
+
+                <!-- Fasilitas Madrasah -->
+                <div>
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h3 class="text-sm font-bold text-slate-800">Fasilitas Penunjang Belajar</h3>
+                        <span class="text-[11px] text-slate-500">5 Fasilitas Utama</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div class="bg-white p-3 rounded-2xl border border-slate-100 shadow-xs">
+                            <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center mb-2">
+                                <i data-lucide="landmark" class="w-4 h-4"></i>
+                            </div>
+                            <h4 class="text-xs font-bold text-slate-800">Masjid Al-Mahfuzhiyah</h4>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Pusat ibadah berjamaah, tahfidz, dan kajian keislaman.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-2xl border border-slate-100 shadow-xs">
+                            <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-2">
+                                <i data-lucide="monitor" class="w-4 h-4"></i>
+                            </div>
+                            <h4 class="text-xs font-bold text-slate-800">Lab Komputer & CBT</h4>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Perangkat komputer modern dengan akses internet cepat.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-2xl border border-slate-100 shadow-xs">
+                            <div class="w-8 h-8 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center mb-2">
+                                <i data-lucide="library" class="w-4 h-4"></i>
+                            </div>
+                            <h4 class="text-xs font-bold text-slate-800">Perpustakaan Digital</h4>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Koleksi buku pelajaran, kitab klasik, dan literatur umum.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-2xl border border-slate-100 shadow-xs">
+                            <div class="w-8 h-8 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center mb-2">
+                                <i data-lucide="school" class="w-4 h-4"></i>
+                            </div>
+                            <h4 class="text-xs font-bold text-slate-800">Ruang Kelas Nyaman</h4>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Ruang belajar kondusif, bersih, dan dilengkapi proyektor.</p>
+                        </div>
+                        <div class="col-span-2 bg-white p-3 rounded-2xl border border-slate-100 shadow-xs flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-green-100 text-green-800 flex items-center justify-center shrink-0">
+                                <i data-lucide="dribbble" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">Lapangan Olahraga & Upacara</h4>
+                                <p class="text-[11px] text-slate-500">Sarana olahraga voli, futsal, bulu tangkis, serta kegiatan kepanduan Pramuka dan Paskibra.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- TAB 3: PROGRAM & EKSTRAKURIKULER           -->
+            <!-- ========================================== -->
+            <section id="tab-program" class="tab-section hidden tab-animate space-y-5 p-4">
+
+                <div class="bg-gradient-to-r from-emerald-900 to-teal-800 rounded-3xl p-5 text-white shadow-md">
+                    <span class="text-[11px] font-semibold text-amber-300 uppercase tracking-wider">Kurikulum & Pengembangan Diri</span>
+                    <h2 class="text-lg font-extrabold mt-0.5">Program & Ekstrakurikuler</h2>
+                    <p class="text-xs text-emerald-100/90 mt-1">Memadukan Kurikulum Merdeka Kemenag RI dengan muatan lokal pesantren.</p>
+                </div>
+
+                <!-- Jurusan / Peminatan -->
+                <div>
+                    <h3 class="text-sm font-bold text-slate-800 mb-2.5 flex items-center gap-2">
+                        <i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-700"></i>
+                        Jurusan / Peminatan Akademik
+                    </h3>
+                    <div class="space-y-2.5">
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-100 shadow-xs flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0 font-extrabold text-xs">
+                                MIPA
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">Matematika & Ilmu Pengetahuan Alam</h4>
+                                <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">Fokus pada pendalaman Matematika, Fisika, Kimia, dan Biologi yang terintegrasi dengan nilai-nilai keislaman.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-100 shadow-xs flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 font-extrabold text-xs">
+                                IPS
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">Ilmu Pengetahuan Sosial</h4>
+                                <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">Mempelajari Ekonomi Syariah, Sosiologi, Geografi, dan Sejarah untuk mencetak pemimpin dan wirausahawan muda.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-100 shadow-xs flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center shrink-0 font-extrabold text-xs">
+                                IIK
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">Ilmu-Ilmu Keagamaan (Keagamaan)</h4>
+                                <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">Pendalaman Ilmu Tafsir, Ilmu Hadits, Ushul Fiqih, Bahasa Arab intensif, dan studi khazanah Islam klasik.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Program Unggulan -->
+                <div class="bg-emerald-950 rounded-3xl p-4 text-white shadow-md">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+                        <h3 class="text-sm font-bold text-amber-300">Program Unggulan Madrasah</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="p-3 rounded-2xl bg-white/10 border border-white/10">
+                            <h4 class="text-xs font-bold text-white flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                                Tahfidz Al-Qur'an Bersanad
+                            </h4>
+                            <p class="text-[11px] text-emerald-100/85 mt-1">Program bimbingan setoran hafalan Al-Qur'an harian dengan target minimal 3–5 Juz selama masa studi.</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-white/10 border border-white/10">
+                            <h4 class="text-xs font-bold text-white flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                                Kajian Kitab Kuning (Turats)
+                            </h4>
+                            <p class="text-[11px] text-emerald-100/85 mt-1">Pembelajaran Nahwu, Shorof, Akhlak (Ta'lim Muta'allim), dan Fiqih dasar untuk bekal dakwah di masyarakat.</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-white/10 border border-white/10">
+                            <h4 class="text-xs font-bold text-white flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                                Literasi Digital & Kewirausahaan
+                            </h4>
+                            <p class="text-[11px] text-emerald-100/85 mt-1">Pelatihan komputer perkantoran, desain grafis, serta praktik kewirausahaan berbasis digital.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ekstrakurikuler -->
+                <div>
+                    <h3 class="text-sm font-bold text-slate-800 mb-2.5 flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>
+                        Kegiatan Ekstrakurikuler
+                    </h3>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div class="bg-white p-3 rounded-2xl border border-slate-100 shadow-xs flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="tent" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">Pramuka</h4>
+                                <p class="text-[10px] text-slate-500">Kepanduan & karakter</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3 rounded-2xl border border-slate-100 shadow-xs flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="music" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">Hadroh & Sholawat</h4>
+                                <p class="text-[10px] text-slate-500">Seni musik Islami</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3 rounded-2xl border border-slate-100 shadow-xs flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-red-50 text-red-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="flag" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">Paskibra</h4>
+                                <p class="text-[10px] text-slate-500">Kedisiplinan & baris</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3 rounded-2xl border border-slate-100 shadow-xs flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">Rohis & Dakwah</h4>
+                                <p class="text-[10px] text-slate-500">Khitobah & syiar</p>
+                            </div>
+                        </div>
+
+                        <div class="col-span-2 bg-white p-3 rounded-2xl border border-slate-100 shadow-xs flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="trophy" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">Olahraga Prestasi (Futsal, Voli & Pencak Silat)</h4>
+                                <p class="text-[10px] text-slate-500">Pembinaan kebugaran jasmani dan kompetisi pelajar</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- TAB 4: PPDB ONLINE                         -->
+            <!-- ========================================== -->
+            <section id="tab-ppdb" class="tab-section hidden tab-animate space-y-5 p-4">
+
+                <!-- Banner PPDB -->
+                <div class="islamic-pattern rounded-3xl p-5 text-white shadow-md border border-amber-400/30">
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-emerald-950 text-[10px] font-extrabold uppercase">Tahun Ajaran Baru</span>
+                    <h2 class="text-lg font-extrabold mt-2">Penerimaan Peserta Didik Baru (PPDB)</h2>
+                    <p class="text-xs text-emerald-100/90 mt-1">Bergabunglah bersama keluarga besar MAS Al Mahfuzhiyah Kalidadi, Kalirejo, Lampung Tengah.</p>
+                </div>
+
+                <!-- Gelombang Pendaftaran -->
+                <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-xs space-y-3">
+                    <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                        <i data-lucide="calendar-days" class="w-4 h-4 text-emerald-700"></i>
+                        Jadwal Gelombang Pendaftaran
+                    </h3>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div class="p-3 rounded-2xl bg-emerald-50/80 border border-emerald-200">
+                            <span class="text-[10px] font-extrabold text-emerald-800 uppercase">Gelombang I (Jalur Prestasi)</span>
+                            <p class="text-xs font-bold text-slate-800 mt-1">Januari – Maret</p>
+                            <p class="text-[10px] text-emerald-700 mt-0.5">Bebas biaya formulir & potongan seragam</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-amber-50/80 border border-amber-200">
+                            <span class="text-[10px] font-extrabold text-amber-800 uppercase">Gelombang II (Reguler)</span>
+                            <p class="text-xs font-bold text-slate-800 mt-1">April – Juli</p>
+                            <p class="text-[10px] text-amber-700 mt-0.5">Pendaftaran umum hingga kuota terpenuhi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alur & Syarat Pendaftaran -->
+                <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-xs space-y-3">
+                    <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                        <i data-lucide="file-check" class="w-4 h-4 text-amber-600"></i>
+                        Syarat & Berkas Pendaftaran
+                    </h3>
+                    <ul class="space-y-1.5 text-xs text-slate-600">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
+                            <span>Lulusan SMP / MTs atau sederajat</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
+                            <span>Fotokopi Ijazah / Surat Keterangan Lulus (2 lembar)</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
+                            <span>Fotokopi Kartu Keluarga (KK) & Akta Kelahiran (2 lembar)</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
+                            <span>Pas Foto berwarna ukuran 3x4 (4 lembar)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Formulir Pendaftaran Online Interaktif (Kirim ke WhatsApp) -->
+                <div class="bg-white rounded-3xl p-4 border border-emerald-200 shadow-sm">
+                    <div class="mb-3">
+                        <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Formulir Cepat</span>
+                        <h3 class="text-sm font-extrabold text-slate-800 mt-1">Formulir Pendaftaran Online</h3>
+                        <p class="text-[11px] text-slate-500">Isi data di bawah ini, lalu tekan tombol kirim untuk langsung terhubung ke WhatsApp Panitia PPDB.</p>
+                    </div>
+
+                    <form id="ppdbForm" onsubmit="submitPPDB(event)" class="space-y-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama Lengkap Calon Siswa *</label>
+                            <input type="text" id="ppdbNama" required placeholder="Contoh: Muhammad Rizky Pratama" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:border-emerald-600 focus:bg-white transition">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">NISN (Opsional)</label>
+                                <input type="text" id="ppdbNisn" placeholder="10 digit NISN" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:border-emerald-600 focus:bg-white transition">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Jenis Kelamin *</label>
+                                <select id="ppdbJk" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:border-emerald-600 focus:bg-white transition">
+                                    <option value="Laki-laki">Laki-laki</option>
+                                    <option value="Perempuan">Perempuan</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Asal Sekolah (SMP/MTs) *</label>
+                            <input type="text" id="ppdbAsal" required placeholder="Contoh: MTs Negeri / SMPN Kalirejo" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:border-emerald-600 focus:bg-white transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Pilihan Jurusan / Peminatan *</label>
+                            <select id="ppdbJurusan" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:border-emerald-600 focus:bg-white transition">
+                                <option value="MIPA (Matematika & IPA)">MIPA (Matematika & IPA)</option>
+                                <option value="IPS (Ilmu Pengetahuan Sosial)">IPS (Ilmu Pengetahuan Sosial)</option>
+                                <option value="IIK (Ilmu-Ilmu Keagamaan)">IIK (Ilmu-Ilmu Keagamaan)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama Orang Tua / Wali *</label>
+                            <input type="text" id="ppdbOrtu" required placeholder="Nama Ayah atau Ibu" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:border-emerald-600 focus:bg-white transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Nomor WhatsApp Aktif *</label>
+                            <input type="tel" id="ppdbWa" required placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:border-emerald-600 focus:bg-white transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Alamat Lengkap *</label>
+                            <textarea id="ppdbAlamat" rows="2" required placeholder="Kampung/Dusun, Kecamatan, Kabupaten" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:border-emerald-600 focus:bg-white transition"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:scale-98 transition text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md shadow-emerald-900/20">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Kirim Pendaftaran ke WhatsApp Panitia
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- TAB 5: GALERI & PRESTASI                   -->
+            <!-- ========================================== -->
+            <section id="tab-galeri" class="tab-section hidden tab-animate space-y-5 p-4">
+
+                <div class="bg-gradient-to-r from-amber-500 to-amber-600 rounded-3xl p-5 text-emerald-950 shadow-md">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-950/80">Dokumentasi & Capaian</span>
+                    <h2 class="text-lg font-extrabold mt-0.5">Galeri & Prestasi Siswa</h2>
+                    <p class="text-xs text-emerald-950/90 mt-1">Rekam jejak kegiatan pembelajaran, keagamaan, dan kebanggaan madrasah.</p>
+                </div>
+
+                <!-- Kartu Prestasi Unggulan -->
+                <div>
+                    <h3 class="text-sm font-bold text-slate-800 mb-2.5 flex items-center gap-2">
+                        <i data-lucide="award" class="w-4 h-4 text-amber-600"></i>
+                        Prestasi Terbaru Siswa
+                    </h3>
+                    <div class="space-y-2.5">
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-100 shadow-xs flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="medal" class="w-6 h-6"></i>
+                            </div>
+                            <div class="flex-1">
+                                <span class="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md">Juara 1 Kabupaten</span>
+                                <h4 class="text-xs font-bold text-slate-800 mt-1">Kompetisi Sains Madrasah (KSM) Bidang Biologi Terintegrasi</h4>
+                                <p class="text-[10px] text-slate-500 mt-0.5">Kemenag Kab. Lampung Tengah</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-100 shadow-xs flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="book-open-check" class="w-6 h-6"></i>
+                            </div>
+                            <div class="flex-1">
+                                <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">Juara 2 MTQ Pelajar</span>
+                                <h4 class="text-xs font-bold text-slate-800 mt-1">Musabaqah Hifdzil Qur'an (MHQ) 5 Juz Putra</h4>
+                                <p class="text-[10px] text-slate-500 mt-0.5">Festival Pelajar Islami Lampung Tengah</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-100 shadow-xs flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="trophy" class="w-6 h-6"></i>
+                            </div>
+                            <div class="flex-1">
+                                <span class="text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-md">Juara 1 Hadroh</span>
+                                <h4 class="text-xs font-bold text-slate-800 mt-1">Festival Seni Sholawat Al-Banjari Tingkat Kecamatan</h4>
+                                <p class="text-[10px] text-slate-500 mt-0.5">Kecamatan Kalirejo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Galeri Kegiatan dengan Filter Kategori -->
+                <div>
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h3 class="text-sm font-bold text-slate-800">Galeri Kegiatan</h3>
+                    </div>
+
+                    <!-- Filter Pills -->
+                    <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-2">
+                        <button onclick="filterGallery('semua', this)" class="gallery-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-800 text-white shrink-0 transition">Semua</button>
+                        <button onclick="filterGallery('keagamaan', this)" class="gallery-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 shrink-0 transition">Keagamaan</button>
+                        <button onclick="filterGallery('akademik', this)" class="gallery-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 shrink-0 transition">Akademik</button>
+                        <button onclick="filterGallery('ekskul', this)" class="gallery-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 shrink-0 transition">Ekstrakurikuler</button>
+                    </div>
+
+                    <!-- Grid Foto Galeri -->
+                    <div id="gallery-grid" class="grid grid-cols-2 gap-2.5">
+                        <div class="gallery-item group relative rounded-2xl overflow-hidden bg-slate-200 aspect-square shadow-xs" data-category="keagamaan">
+                            <img src="https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/400x400/064e3b/fbbf24?text=Tahfidz+Quran'" alt="Tahfidz Al-Qur'an" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-2.5 text-white">
+                                <span class="text-[9px] font-bold uppercase text-amber-300">Keagamaan</span>
+                                <p class="text-[11px] font-bold leading-tight">Halaqoh Tahfidz Al-Qur'an Pagi</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item group relative rounded-2xl overflow-hidden bg-slate-200 aspect-square shadow-xs" data-category="akademik">
+                            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/400x400/065f46/ffffff?text=Kegiatan+Kelas'" alt="Pembelajaran Kelas" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-2.5 text-white">
+                                <span class="text-[9px] font-bold uppercase text-emerald-300">Akademik</span>
+                                <p class="text-[11px] font-bold leading-tight">Pembelajaran Aktif di Kelas</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item group relative rounded-2xl overflow-hidden bg-slate-200 aspect-square shadow-xs" data-category="ekskul">
+                            <img src="https://images.unsplash.com/photo-1526976668912-1a811878dd37?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/400x400/b45309/ffffff?text=Pramuka+Madrasah'" alt="Pramuka" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-2.5 text-white">
+                                <span class="text-[9px] font-bold uppercase text-amber-300">Ekstrakurikuler</span>
+                                <p class="text-[11px] font-bold leading-tight">Perkemahan Bakti Pramuka</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item group relative rounded-2xl overflow-hidden bg-slate-200 aspect-square shadow-xs" data-category="akademik">
+                            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/400x400/047857/ffffff?text=Lab+Komputer'" alt="Ujian CBT" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-2.5 text-white">
+                                <span class="text-[9px] font-bold uppercase text-emerald-300">Akademik</span>
+                                <p class="text-[11px] font-bold leading-tight">Asesmen Madrasah Berbasis CBT</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- TAB 6: KONTAK & LOKASI                     -->
+            <!-- ========================================== -->
+            <section id="tab-kontak" class="tab-section hidden tab-animate space-y-5 p-4">
+
+                <div class="bg-gradient-to-r from-emerald-950 to-emerald-800 rounded-3xl p-5 text-white shadow-md">
+                    <span class="text-[11px] font-semibold text-amber-300 uppercase tracking-wider">Hubungi Kami</span>
+                    <h2 class="text-lg font-extrabold mt-0.5">Kontak & Lokasi Madrasah</h2>
+                    <p class="text-xs text-emerald-100/90 mt-1">Kami siap melayani informasi akademik, kesiswaan, dan pendaftaran siswa baru.</p>
+                </div>
+
+                <!-- Kartu Informasi Kontak -->
+                <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-xs space-y-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-bold text-slate-800">Alamat Lengkap</h3>
+                            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                                Kampung Kalidadi, Kecamatan Kalirejo, Kabupaten Lampung Tengah, Provinsi Lampung 34174
+                            </p>
+                            <button onclick="copyAddress()" class="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 hover:underline">
+                                <i data-lucide="copy" class="w-3 h-3"></i> Salin Alamat
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3 pt-3 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="clock" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-bold text-slate-800">Jam Operasional Pelayanan</h3>
+                            <p class="text-xs text-slate-600 mt-0.5">Senin – Sabtu: 07.15 – 14.30 WIB</p>
+                            <p class="text-[11px] text-slate-400">Minggu & Hari Libur Nasional: Tutup</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3 pt-3 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-bold text-slate-800">Email Resmi</h3>
+                            <p class="text-xs text-slate-600 mt-0.5">info@masalmahfuzhiyah-kalidadi.sch.id</p>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Aksi Langsung WhatsApp -->
+                    <div class="pt-2">
+                        <a href="https://wa.me/6281279000000?text=Assalamu'alaikum%20Admin%20MAS%20Al%20Mahfuzhiyah%20Kalidadi,%20saya%20ingin%20bertanya%20informasi%20sekolah." target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-98 transition text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            Hubungi Admin via WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Peta Lokasi Kalidadi, Kalirejo, Lampung Tengah -->
+                <div class="bg-white rounded-3xl p-3 border border-slate-100 shadow-xs space-y-2.5">
+                    <div class="flex items-center justify-between px-1">
+                        <h3 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                            <i data-lucide="map" class="w-4 h-4 text-emerald-700"></i>
+                            Peta Lokasi Kalidadi, Kalirejo
+                        </h3>
+                        <a href="https://maps.google.com/?q=Kalidadi,+Kalirejo,+Kabupaten+Lampung+Tengah,+Lampung" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-emerald-700 hover:underline">
+                            Buka Google Maps ↗
+                        </a>
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-slate-200 h-56 bg-slate-100 relative">
+                        <iframe
+                            title="Peta Lokasi MAS Al Mahfuzhiyah Kalidadi Kalirejo Lampung Tengah"
+                            src="https://maps.google.com/maps?q=Kalidadi,%20Kalirejo,%20Kabupaten%20Lampung%20Tengah,%20Lampung&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                            class="w-full h-full border-0"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Footer Kecil -->
+                <footer class="text-center py-2 text-[11px] text-slate-400">
+                    <p class="font-semibold text-slate-500">© 2026 MAS Al Mahfuzhiyah Kalidadi</p>
+                    <p>Kec. Kalirejo, Kab. Lampung Tengah, Lampung</p>
+                </footer>
+            </section>
+
+        </main>
+
+        <!-- ========================================== -->
+        <!-- BOTTOM NAVIGATION BAR (Mobile App Style)   -->
+        <!-- ========================================== -->
+        <nav class="fixed bottom-0 w-full max-w-[480px] z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-1.5 py-2 shadow-[0_-4px_20px_rgba(0,0,0,0.04)]">
+            <div class="grid grid-cols-6 gap-0.5">
+                <button onclick="switchTab('beranda')" data-nav="beranda" class="nav-btn active flex flex-col items-center justify-center py-1 px-0.5 rounded-xl text-emerald-800 transition">
+                    <div class="nav-icon-wrap p-1 rounded-lg bg-emerald-100/80 mb-0.5 transition">
+                        <i data-lucide="home" class="w-4 h-4"></i>
+                    </div>
+                    <span class="text-[10px] font-bold tracking-tight">Beranda</span>
+                </button>
+
+                <button onclick="switchTab('profil')" data-nav="profil" class="nav-btn flex flex-col items-center justify-center py-1 px-0.5 rounded-xl text-slate-400 hover:text-emerald-700 transition">
+                    <div class="nav-icon-wrap p-1 rounded-lg mb-0.5 transition">
+                        <i data-lucide="building-2" class="w-4 h-4"></i>
+                    </div>
+                    <span class="text-[10px] font-medium tracking-tight">Profil</span>
+                </button>
+
+                <button onclick="switchTab('program')" data-nav="program" class="nav-btn flex flex-col items-center justify-center py-1 px-0.5 rounded-xl text-slate-400 hover:text-emerald-700 transition">
+                    <div class="nav-icon-wrap p-1 rounded-lg mb-0.5 transition">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                    </div>
+                    <span class="text-[10px] font-medium tracking-tight">Program</span>
+                </button>
+
+                <button onclick="switchTab('ppdb')" data-nav="ppdb" class="nav-btn flex flex-col items-center justify-center py-1 px-0.5 rounded-xl text-slate-400 hover:text-emerald-700 transition">
+                    <div class="nav-icon-wrap p-1 rounded-lg mb-0.5 transition">
+                        <i data-lucide="file-signature" class="w-4 h-4"></i>
+                    </div>
+                    <span class="text-[10px] font-medium tracking-tight">PPDB</span>
+                </button>
+
+                <button onclick="switchTab('galeri')" data-nav="galeri" class="nav-btn flex flex-col items-center justify-center py-1 px-0.5 rounded-xl text-slate-400 hover:text-emerald-700 transition">
+                    <div class="nav-icon-wrap p-1 rounded-lg mb-0.5 transition">
+                        <i data-lucide="award" class="w-4 h-4"></i>
+                    </div>
+                    <span class="text-[10px] font-medium tracking-tight">Galeri</span>
+                </button>
+
+                <button onclick="switchTab('kontak')" data-nav="kontak" class="nav-btn flex flex-col items-center justify-center py-1 px-0.5 rounded-xl text-slate-400 hover:text-emerald-700 transition">
+                    <div class="nav-icon-wrap p-1 rounded-lg mb-0.5 transition">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                    </div>
+                    <span class="text-[10px] font-medium tracking-tight">Kontak</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- MODAL DETAIL BERITA (Pengganti alert, elegan & responsif) -->
+        <div id="newsModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-xs p-3">
+            <div class="bg-white w-full max-w-[440px] rounded-3xl p-5 shadow-2xl tab-animate space-y-3">
+                <div class="flex items-center justify-between">
+                    <span id="modalBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Berita</span>
+                    <button onclick="closeNewsModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center hover:bg-slate-200">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <h3 id="modalTitle" class="text-base font-extrabold text-slate-800 leading-snug">Judul Berita</h3>
+                <p id="modalDate" class="text-[11px] text-slate-400">Waktu terbit</p>
+                <p id="modalBody" class="text-xs text-slate-600 leading-relaxed pt-1 border-t border-slate-100">Isi berita lengkap...</p>
+                <button onclick="closeNewsModal()" class="w-full py-2.5 rounded-xl bg-emerald-800 text-white text-xs font-bold mt-2">Tutup Informasi</button>
+            </div>
+        </div>
+
+        <!-- TOAST NOTIFICATION (Notifikasi ringan non-blocking) -->
+        <div id="toastBox" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden bg-emerald-950 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg border border-amber-400/40 flex items-center gap-2">
+            <i data-lucide="check-circle" class="w-4 h-4 text-amber-400"></i>
+            <span id="toastText">Berhasil!</span>
+        </div>
+
+    </div>
+
+    <script>
+        // Inisialisasi Lucide Icons saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+
+        // Fungsi Navigasi Antar-Tab (Bottom Navigation & Quick Links)
+        function switchTab(tabName) {
+            try {
+                // Sembunyikan semua section
+                const sections = document.querySelectorAll('.tab-section');
+                sections.forEach(sec => {
+                    sec.classList.add('hidden');
+                });
+
+                // Tampilkan section tujuan dengan animasi
+                const targetSection = document.getElementById(`tab-${tabName}`);
+                if (targetSection) {
+                    targetSection.classList.remove('hidden');
+                    // Reset animasi agar selalu berjalan mulus saat berpindah tab
+                    targetSection.classList.remove('tab-animate');
+                    void targetSection.offsetWidth;
+                    targetSection.classList.add('tab-animate');
+                }
+
+                // Perbarui status aktif tombol di Bottom Navigation Bar
+                const navButtons = document.querySelectorAll('.nav-btn');
+                navButtons.forEach(btn => {
+                    const iconWrap = btn.querySelector('.nav-icon-wrap');
+                    const label = btn.querySelector('span');
+                    if (btn.dataset.nav === tabName) {
+                        btn.classList.remove('text-slate-400');
+                        btn.classList.add('text-emerald-800');
+                        iconWrap.classList.add('bg-emerald-100/80');
+                        label.classList.remove('font-medium');
+                        label.classList.add('font-bold');
+                    } else {
+                        btn.classList.add('text-slate-400');
+                        btn.classList.remove('text-emerald-800');
+                        iconWrap.classList.remove('bg-emerald-100/80');
+                        label.classList.add('font-medium');
+                        label.classList.remove('font-bold');
+                    }
+                });
+
+                // Gulir otomatis ke atas dengan halus
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (error) {
+                console.error('Gagal berpindah tab:', error);
+            }
+        }
+
+        // Filter Galeri Kegiatan berdasarkan Kategori
+        function filterGallery(category, buttonEl) {
+            try {
+                // Perbarui gaya tombol filter aktif
+                const filterBtns = document.querySelectorAll('.gallery-filter-btn');
+                filterBtns.forEach(btn => {
+                    btn.classList.remove('bg-emerald-800', 'text-white', 'font-bold');
+                    btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200', 'font-semibold');
+                });
+                buttonEl.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200', 'font-semibold');
+                buttonEl.classList.add('bg-emerald-800', 'text-white', 'font-bold');
+
+                // Tampilkan atau sembunyikan kartu galeri sesuai kategori
+                const items = document.querySelectorAll('.gallery-item');
+                items.forEach(item => {
+                    if (category === 'semua' || item.dataset.category === category) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            } catch (error) {
+                console.error('Error memfilter galeri:', error);
+            }
+        }
+
+        // Pengiriman Formulir PPDB Online langsung ke WhatsApp Panitia
+        function submitPPDB(event) {
+            event.preventDefault();
+            try {
+                const nama = document.getElementById('ppdbNama').value.trim();
+                const nisn = document.getElementById('ppdbNisn').value.trim() || '-';
+                const jk = document.getElementById('ppdbJk').value;
+                const asal = document.getElementById('ppdbAsal').value.trim();
+                const jurusan = document.getElementById('ppdbJurusan').value;
+                const ortu = document.getElementById('ppdbOrtu').value.trim();
+                const wa = document.getElementById('ppdbWa').value.trim();
+                const alamat = document.getElementById('ppdbAlamat').value.trim();
+
+                // Nomor WhatsApp Panitia PPDB MAS Al Mahfuzhiyah (dapat disesuaikan)
+                const nomorPanitia = '6281279000000';
+
+                const pesan =
+`Assalamu'alaikum Wr. Wb.
+*PENDAFTARAN PPDB ONLINE*
+*MAS AL MAHFUZHIYAH KALIDADI*
+
+• *Nama Lengkap:* ${nama}
+• *NISN:* ${nisn}
+• *Jenis Kelamin:* ${jk}
+• *Asal Sekolah:* ${asal}
+• *Pilihan Jurusan:* ${jurusan}
+• *Nama Orang Tua/Wali:* ${ortu}
+• *No. WhatsApp:* ${wa}
+• *Alamat:* ${alamat}
+
+Mohon informasi tahapan selanjutnya. Terima kasih.`;
+
+                const urlWa = `https://wa.me/${nomorPanitia}?text=${encodeURIComponent(pesan)}`;
+                showToast('Mengarahkan ke WhatsApp Panitia PPDB...');
+                setTimeout(() => {
+                    window.open(urlWa, '_blank', 'noopener,noreferrer');
+                }, 600);
+            } catch (error) {
+                console.error('Gagal memproses formulir PPDB:', error);
+                showToast('Terjadi kesalahan, silakan periksa isian Anda.');
+            }
+        }
+
+        // Modal Detail Berita
+        function openNewsModal(title, body, category, date) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').textContent = body;
+            document.getElementById('modalBadge').textContent = category;
+            document.getElementById('modalDate').textContent = date + ' • MAS Al Mahfuzhiyah Kalidadi';
+            const modal = document.getElementById('newsModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeNewsModal() {
+            const modal = document.getElementById('newsModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Salin Alamat ke Clipboard (Kompatibel dengan iFrame)
+        function copyAddress() {
+            const alamatText = 'MAS Al Mahfuzhiyah, Kampung Kalidadi, Kec. Kalirejo, Kab. Lampung Tengah, Lampung 34174';
+            const tempInput = document.createElement('textarea');
+            tempInput.value = alamatText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Alamat madrasah berhasil disalin!');
+            } catch (err) {
+                showToast('Gagal menyalin alamat.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Tampilkan Notifikasi Toast
+        function showToast(message) {
+            const toast = document.getElementById('toastBox');
+            const toastText = document.getElementById('toastText');
+            toastText.textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
